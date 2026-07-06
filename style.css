@@ -1,0 +1,311 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: #18212f;
+    background: #eef2f5;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+.auth-section {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: rgba(16, 24, 36, 0.94);
+    z-index: 10000;
+}
+
+.auth-container {
+    width: min(100%, 380px);
+    color: #f8fafc;
+    background: #202a38;
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.auth-header {
+    margin-bottom: 22px;
+}
+
+.auth-header h1 {
+    font-size: 30px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
+.auth-header p,
+.auth-container span,
+.auth-links {
+    color: #cbd5e1;
+}
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.input-label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.auth-container input,
+.task-composer input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #c8d1dc;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+}
+
+.auth-container input:focus,
+.task-composer input:focus {
+    border-color: #2f80ed;
+    box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.16);
+}
+
+.auth-container button,
+#addBtn {
+    margin-top: 8px;
+    padding: 12px 16px;
+    border-radius: 7px;
+    font-weight: 800;
+    background: #2f80ed;
+    color: #ffffff;
+}
+
+.auth-container button:hover,
+#addBtn:hover,
+nav button:hover,
+.task-actions button:hover {
+    filter: brightness(0.96);
+}
+
+.auth-container span,
+.auth-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.auth-container a {
+    color: #8fd694;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.dashboard {
+    min-height: 100vh;
+}
+
+.dashboard.is-locked {
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px clamp(16px, 4vw, 48px);
+    color: #ffffff;
+    background: #202a38;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+}
+
+nav h1 {
+    font-size: clamp(22px, 3vw, 30px);
+}
+
+.profile-section {
+    position: relative;
+}
+
+nav button#Profile {
+    width: 44px;
+    height: 44px;
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    background: #2f80ed;
+    border-radius: 50%;
+}
+
+.account-settings {
+    position: absolute;
+    right: 0;
+    top: 58px;
+    width: max-content;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d7dee8;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+}
+
+.account-settings.is-open {
+    display: flex;
+}
+
+.account-settings button {
+    color: #202a38;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+    min-width: 170px;
+    font-size: 15px;
+    font-weight: 700;
+    background: #eef2f5;
+    padding: 10px 12px;
+    border-radius: 7px;
+}
+
+.account-settings #Delete {
+    color: #b42318;
+    background: #fff1f0;
+}
+
+.app-shell {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: clamp(20px, 5vw, 48px) 16px;
+}
+
+.task-panel {
+    background: #ffffff;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.task-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.task-panel-header h2 {
+    min-height: 32px;
+    font-size: clamp(22px, 3vw, 28px);
+}
+
+.task-composer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 22px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#addBtn {
+    min-width: 118px;
+    margin-top: 0;
+}
+
+#taskContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+}
+
+.task {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #dce3eb;
+    border-radius: 7px;
+    background: #fbfcfd;
+}
+
+.task span {
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.task-actions button {
+    min-width: 70px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    font-weight: 800;
+}
+
+.secondary-btn {
+    color: #1f4d2b;
+    background: #dcf7df;
+}
+
+.danger-btn {
+    color: #b42318;
+    background: #fff1f0;
+}
+
+.empty-state {
+    padding: 14px;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 7px;
+}
+
+@media (max-width: 620px) {
+    .task-composer,
+    .task {
+        grid-template-columns: 1fr;
+    }
+
+    #addBtn,
+    .task-actions button {
+        width: 100%;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+
+    .auth-container {
+        padding: 22px;
+    }
+}

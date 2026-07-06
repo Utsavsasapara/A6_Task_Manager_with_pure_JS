@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+    <title>Task Manager</title>
+</head>
+<body>
+    
+<div class="auth-section">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Sign up</h1>
+            <p>Welcome to Task Manager</p>
+        </div>
+        <form id="auth-form">
+            <label class="input-label" for="name-input">Name</label>
+            <input type="text" placeholder="Name" id="name-input" name="name" autocomplete="name" required>
+
+            <label class="input-label" for="email-input">Email Address</label>
+            <input type="email" placeholder="Email Address" id="email-input" name="email" autocomplete="email" required>
+
+            <label class="input-label" for="password-input">Password</label>
+            <input type="password" placeholder="Password" id="password-input" name="password" autocomplete="new-password" required>
+            
+            <button type="submit">Sign up</button>
+        </form>
+        <span>Already have an account? <a href="#" data-auth-mode="signin">Login</a></span>
+    </div>
+</div>
+
+<div class="dashboard">
+    <nav>
+        <h1>Task Manager</h1>
+        <div class="profile-section">  
+            <button id="Profile" type="button" title="Profile Menu" aria-expanded="false" aria-controls="account-settings"><i class="ri-user-line"></i></button>
+            <div class="account-settings" id="account-settings">
+                <button type="button" id="Logout" title="Logout"><i class="ri-logout-circle-line"></i> Logout</button>
+                <button type="button" id="Delete" title="Delete Account"><i class="ri-delete-bin-line"></i> Delete Account</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="app-shell">
+        <section class="task-panel">
+            <div class="task-panel-header">
+                <h2 id="Welcome-Text"></h2>
+            </div>
+
+            <div class="task-composer">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter task"
+                    autocomplete="off"
+                >
+
+                <button type="button" id="addBtn">
+                    Add Task
+                </button>
+            </div>
+
+            <div id="taskContainer">
+            </div>
+        </section>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
